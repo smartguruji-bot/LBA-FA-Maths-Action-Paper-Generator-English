@@ -1,955 +1,777 @@
-<!DOCTYPE html>
-<html lang="mr">
-<head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1e1b4b">
-<meta name="description" content="इयत्ता 5 वी गणित विषयासाठी मराठी माध्यमातील LBA आधारित प्रश्नपत्रिका जनरेटर - SmartGuruji.">
-<title>इयत्ता 5 वी गणित LBA प्रश्नपत्रिका जनरेटर | SmartGuruji</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartGuruji FLN English Maths Action Plan Generator (Classes 4 to 10)</title>
+  <style>
+    /* =========================================================
+       FLN MATHS Action Plan Generator (Classes 4-10) - English
+       Isolated Namespace: sgemath26-
+       GitHub Pages & Blogger Compatible | Zero External Libraries
+       ========================================================= */
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f1f5f9;
+    }
 
-/* =========================================================
-   SMARTGURUJI CLASS 5 MATHS LBA GENERATOR
-   UNIQUE CLASSES & IDS FOR WORDPRESS / BLOCKSY SECURITY
-   ========================================================= */
+    #sgemath26-root {
+      --sgm-navy: #0f172a;
+      --sgm-primary: #0f766e;
+      --sgm-accent: #0284c7;
+      --sgm-green: #15803d;
+      --sgm-bg: #f8fafc;
+      --sgm-card: #ffffff;
+      --sgm-text: #1e293b;
+      --sgm-muted: #475569;
+      --sgm-border: #cbd5e1;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--sgm-text);
+      background: var(--sgm-bg);
+      padding: 18px;
+      line-height: 1.65;
+      box-sizing: border-box;
+      max-width: 1160px;
+      margin: 18px auto;
+      border-radius: 16px;
+    }
 
-#sgM5LbaWrapper,
-#sgM5LbaWrapper * {
-    box-sizing: border-box;
-}
+    #sgemath26-root * { box-sizing: border-box; }
+    #sgemath26-root h2, #sgemath26-root h3, #sgemath26-root h4 { margin: 0 0 10px; }
 
-#sgM5LbaWrapper {
-    width: 100%;
-    max-width: 1180px;
-    margin: 28px auto;
-    padding: 0 10px;
-    font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", "Segoe UI", Arial, sans-serif;
-    color: #1e293b;
-}
+    /* HERO BANNER */
+    #sgemath26-root .sgemath26-hero {
+      background: linear-gradient(135deg, var(--sgm-navy), var(--sgm-primary), var(--sgm-accent));
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 24px 18px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+    }
+    #sgemath26-root .sgemath26-hero h2 { font-size: 1.65rem; color: #ffffff; margin-bottom: 6px; font-weight: 800; }
+    #sgemath26-root .sgemath26-hero p { margin: 0; font-size: 1.02rem; opacity: 0.95; }
+    #sgemath26-root .sgemath26-pills {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px;
+    }
+    #sgemath26-root .sgemath26-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
 
-/* MAIN APP SHELL */
-#sgM5LbaWrapper .sg5-app-shell {
-    position: relative;
-    overflow: hidden;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 24px;
-    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
-}
+    /* PANELS */
+    #sgemath26-root .sgemath26-panel {
+      background: var(--sgm-card);
+      border: 1px solid var(--sgm-border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 16px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+    }
+    #sgemath26-root .sgemath26-panel h3 {
+      font-size: 1.15rem;
+      color: var(--sgm-navy);
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
 
-/* TOP HERO SECTION */
-#sgM5LbaWrapper .sg5-hero-banner {
-    position: relative;
-    overflow: hidden;
-    padding: 35px 25px 30px;
-    text-align: center;
-    color: #ffffff;
-    background: linear-gradient(135deg, #0ea5e9 0%, #3730a3 50%, #1e1b4b 100%);
-}
+    /* FORM GRID */
+    #sgemath26-root .sgemath26-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    #sgemath26-root .sgemath26-field { display: flex; flex-direction: column; }
+    #sgemath26-root label { font-weight: 700; margin-bottom: 6px; color: var(--sgm-navy); font-size: 0.96rem; }
+    #sgemath26-root input, #sgemath26-root select {
+      padding: 11px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.98rem;
+      background: #ffffff;
+      color: var(--sgm-text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    #sgemath26-root input:focus, #sgemath26-root select:focus {
+      border-color: var(--sgm-primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
 
-#sgM5LbaWrapper .sg5-brand-flex {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 15px;
-}
+    /* LO TABS */
+    #sgemath26-root .sgemath26-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    #sgemath26-root .sgemath26-tab {
+      background: #f1f5f9;
+      color: var(--sgm-text);
+      border: 1.5px solid #cbd5e1;
+      padding: 10px 15px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    #sgemath26-root .sgemath26-tab:hover { background: #e2e8f0; }
+    #sgemath26-root .sgemath26-tab.sgemath26-active {
+      background: var(--sgm-primary);
+      color: #ffffff;
+      border-color: var(--sgm-primary);
+    }
+    #sgemath26-root .sgemath26-lo-note {
+      padding: 14px 16px;
+      background: #f0fdfa;
+      border-left: 4px solid var(--sgm-primary);
+      border-radius: 8px;
+      margin-top: 14px;
+      font-size: 0.98rem;
+    }
 
-#sgM5LbaWrapper .sg5-logo-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 50px;
-    height: 50px;
-    border: 1px solid rgba(255,255,255,0.4);
-    border-radius: 14px;
-    background: rgba(255,255,255,0.15);
-    font-size: 1.5rem;
-    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-}
+    /* BUTTONS */
+    #sgemath26-root .sgemath26-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    #sgemath26-root .sgemath26-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 12px 20px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      color: #ffffff;
+      font-family: inherit;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    #sgemath26-root .sgemath26-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    #sgemath26-root .sgemath26-btn-teal { background: var(--sgm-primary); }
+    #sgemath26-root .sgemath26-btn-green { background: var(--sgm-green); }
+    #sgemath26-root .sgemath26-btn-light { background: #e2e8f0; color: var(--sgm-text); }
+    #sgemath26-root .sgemath26-hidden { display: none !important; }
 
-#sgM5LbaWrapper .sg5-brand-title {
-    margin: 0 !important;
-    color: #ffffff !important;
-    font-size: 1.75rem !important;
-    font-weight: 900;
-    letter-spacing: 0.5px;
-}
+    /* OUTPUT PREVIEW */
+    #sgemath26-root .sgemath26-print-area {
+      margin-top: 22px;
+      padding: 24px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    }
+    #sgemath26-root .sgemath26-doc-header {
+      text-align: center;
+      border-bottom: 2.5px solid var(--sgm-navy);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    #sgemath26-root .sgemath26-doc-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      background: #f1f5f9;
+      padding: 13px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      margin-top: 14px;
+      text-align: left;
+    }
+    #sgemath26-root .sgemath26-strategy {
+      background: #eff6ff;
+      border-left: 4px solid var(--sgm-accent);
+      padding: 13px 15px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+    }
+    #sgemath26-root .sgemath26-table-wrap { overflow-x: auto; width: 100%; margin-top: 14px; }
+    #sgemath26-root table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 0.96rem; }
+    #sgemath26-root th, #sgemath26-root td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    #sgemath26-root th { background: var(--sgm-navy); color: #ffffff; font-weight: 700; }
+    #sgemath26-root tr:nth-child(even) { background: #f8fafc; }
+    #sgemath26-root .sgemath26-badge {
+      display: inline-block;
+      background: #ccfbf1;
+      color: var(--sgm-primary);
+      border-radius: 16px;
+      padding: 3px 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    #sgemath26-root .sgemath26-ref-box {
+      margin-top: 22px;
+      padding: 16px 18px;
+      background: #f8fafc;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 10px;
+    }
+    #sgemath26-root .sgemath26-ref-box ul { margin: 8px 0 0; padding-left: 22px; }
+    #sgemath26-root .sgemath26-ref-box li { margin-bottom: 6px; font-size: 0.95rem; }
+    #sgemath26-root .sgemath26-sign-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+      padding-top: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    #sgemath26-root .sgemath26-checklist { margin: 0; padding-left: 22px; font-size: 0.96rem; }
+    #sgemath26-root .sgemath26-checklist li { margin-bottom: 7px; }
 
-#sgM5LbaWrapper .sg5-main-heading {
-    position: relative;
-    z-index: 2;
-    margin: 0;
-    color: #f8fafc !important;
-    font-size: 1.35rem !important;
-    font-weight: 800;
-}
-
-#sgM5LbaWrapper .sg5-tags {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 15px;
-    position: relative;
-    z-index: 2;
-}
-
-#sgM5LbaWrapper .sg5-tag {
-    padding: 6px 14px;
-    border: 1px solid rgba(255,255,255,0.3);
-    border-radius: 50px;
-    background: rgba(0,0,0,0.2);
-    font-size: 1.2rem;
-    font-weight: 700;
-}
-
-/* WORKSPACE */
-#sgM5LbaWrapper .sg5-workspace {
-    padding: 30px;
-    background: #f8fafc;
-}
-
-#sgM5LbaWrapper .sg5-input-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-}
-
-#sgM5LbaWrapper .sg5-form-group {
-    background: #ffffff;
-    padding: 20px;
-    border: 1px solid #cbd5e1;
-    border-radius: 16px;
-    box-shadow: 0 4px 6px rgba(15, 23, 42, 0.03);
-}
-
-#sgM5LbaWrapper .sg5-label-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-}
-
-#sgM5LbaWrapper .sg5-step-badge {
-    background: #e2e8f0;
-    color: #334155;
-    padding: 4px 10px;
-    border-radius: 8px;
-    font-size: 1.2rem;
-    font-weight: 900;
-}
-
-#sgM5LbaWrapper .sg5-form-label {
-    font-size: 1.2rem;
-    font-weight: 800;
-    color: #1e293b;
-    margin: 0;
-}
-
-#sgM5LbaWrapper .sg5-control {
-    width: 100%;
-    padding: 12px 15px;
-    border: 2px solid #cbd5e1;
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: #0f172a;
-    transition: all 0.2s ease;
-}
-
-#sgM5LbaWrapper .sg5-control:focus {
-    outline: none;
-    border-color: #0ea5e9;
-    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
-}
-
-/* ACTION BUTTONS */
-#sgM5LbaWrapper .sg5-actions-panel {
-    margin-top: 25px;
-    padding: 20px;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 16px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-}
-
-#sgM5LbaWrapper .sg5-btn {
-    padding: 14px;
-    border: none;
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 1.2rem;
-    font-weight: 800;
-    color: #ffffff !important;
-    cursor: pointer;
-    transition: transform 0.2s, filter 0.2s;
-    text-align: center;
-}
-
-#sgM5LbaWrapper .sg5-btn:hover:not(:disabled) {
-    transform: translateY(-2px);
-    filter: brightness(1.1);
-}
-
-#sgM5LbaWrapper .sg5-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-#sgM5LbaWrapper .sg5-btn-generate { background: #2563eb; }
-#sgM5LbaWrapper .sg5-btn-key { background: #d97706; }
-#sgM5LbaWrapper .sg5-btn-preview { background: #7c3aed; }
-#sgM5LbaWrapper .sg5-btn-print { background: #059669; }
-
-/* PREVIEW AREA */
-#sgM5LbaWrapper .sg5-preview-section {
-    display: none;
-    padding: 30px;
-    background: #e2e8f0;
-    border-top: 1px solid #cbd5e1;
-}
-
-#sgM5LbaWrapper .sg5-a4-sheet {
-    width: 210mm;
-    min-height: 297mm;
-    margin: 0 auto;
-    padding: 15mm;
-    background: #ffffff;
-    color: #000000;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-    font-size: 1.2rem;
-    line-height: 1.5;
-    position: relative;
-    padding-bottom: 50px;
-}
-
-/* WATERMARK */
-#sgM5LbaWrapper .sg5-watermark {
-    position: absolute;
-    bottom: 15px;
-    right: 20px;
-    font-size: 1.2rem;
-    font-weight: 800;
-    color: rgba(0, 0, 0, 0.3);
-    font-style: italic;
-    pointer-events: none;
-    z-index: 10;
-}
-
-/* PAPER TYPOGRAPHY */
-#sgM5LbaWrapper .sg5-paper-header {
-    text-align: center;
-    border-bottom: 2px solid #000;
-    padding-bottom: 10px;
-    margin-bottom: 15px;
-}
-#sgM5LbaWrapper .sg5-school-title { font-size: 1.5rem; font-weight: 900; margin: 0; }
-#sgM5LbaWrapper .sg5-exam-title { font-size: 1.3rem; font-weight: 800; margin: 5px 0; }
-#sgM5LbaWrapper .sg5-meta-row { display: flex; justify-content: space-between; font-weight: 700; margin-top: 10px; font-size: 1.2rem; }
-#sgM5LbaWrapper .sg5-q-main { font-weight: 900; font-size: 1.2rem; margin: 15px 0 5px; }
-#sgM5LbaWrapper .sg5-q-sub { font-weight: 600; margin: 8px 0 4px 15px; }
-#sgM5LbaWrapper .sg5-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-left: 30px; margin-bottom: 10px; }
-#sgM5LbaWrapper .sg5-ans-line { width: 95%; height: 20px; border-bottom: 1px dotted #666; margin: 5px 0 10px 30px; }
-#sgM5LbaWrapper .sg5-ans-box { width: 95%; height: 60px; border: 1px solid #999; margin: 5px 0 10px 30px; }
-
-/* ANSWER KEY STYLING */
-#sgM5LbaWrapper .sg5-key-sheet {
-    display: none; 
-    margin-top: 20px;
-    border-top: 3px dashed #cbd5e1;
-    padding-top: 20px;
-}
-#sgM5LbaWrapper .sg5-key-title {
-    text-align: center; font-size: 20px; font-weight: 900; text-decoration: underline; margin-bottom: 15px;
-}
-#sgM5LbaWrapper .sg5-key-ans { font-weight: 800; color: #b91c1c; margin-left: 30px; margin-bottom: 5px;}
-
-/* RESPONSIVE */
-@media(max-width: 900px) {
-    #sgM5LbaWrapper .sg5-input-grid, #sgM5LbaWrapper .sg5-actions-panel { grid-template-columns: 1fr 1fr; }
-}
-@media(max-width: 600px) {
-    #sgM5LbaWrapper .sg5-input-grid, #sgM5LbaWrapper .sg5-actions-panel { grid-template-columns: 1fr; }
-    #sgM5LbaWrapper .sg5-a4-sheet { width: 100%; padding: 10px; }
-}
+    @media (max-width: 768px) {
+      #sgemath26-root { padding: 10px; margin: 8px auto; }
+      #sgemath26-root .sgemath26-hero h2 { font-size: 1.32rem; }
+      #sgemath26-root .sgemath26-sign-row { flex-direction: column; gap: 24px; }
+    }
+    @media print {
+      #sgemath26-root .sgemath26-no-print { display: none !important; }
+    }
+  </style>
 
 
 
+<div id="sgemath26-root">
+  <!-- HERO HEADER -->
+  <div class="sgemath26-hero sgemath26-no-print">
+    <h2>SmartGuruji — FLN Maths Action Plan Generator</h2>
+    <p>Subject: Mathematics (English Medium) • Classes 4 to 10 • Day-Wise &amp; Learning Outcome (LO) Based Remedial Plan</p>
+    <div class="sgemath26-pills">
+      <span class="sgemath26-pill">Complete LO-1 to LO-4 Coverage</span>
+      <span class="sgemath26-pill">Classes 4-5 &amp; 6-10 Differentiated</span>
+      <span class="sgemath26-pill">Flexible Duration (5 to 30 Days)</span>
+      <span class="sgemath26-pill">Clean A4 PDF Print</span>
+    </div>
+  </div>
 
-/* GitHub Pages / mobile / isolated printing improvements */
-#sgM5LbaWrapper .sg5-preview-section {
-    overflow-x: auto;
-}
-#sgM5LbaWrapper .sg5-a4-sheet {
-    max-width: 100%;
-    overflow-wrap: anywhere;
-}
-#sgM5LbaWrapper .sg5-control,
-#sgM5LbaWrapper .sg5-btn {
-    min-height: 46px;
-}
-@media (max-width: 600px) {
-    #sgM5LbaWrapper .sg5-workspace { padding: 16px; }
-    #sgM5LbaWrapper .sg5-form-group { padding: 16px; }
-    #sgM5LbaWrapper .sg5-hero-banner { padding: 25px 14px; }
-    #sgM5LbaWrapper .sg5-brand-title { font-size: 1.5rem !important; }
-    #sgM5LbaWrapper .sg5-main-heading { font-size: 1.2rem !important; }
-    #sgM5LbaWrapper .sg5-a4-sheet { min-width: 0; }
-}
+  <!-- STEP 1: DETAILS -->
+  <div class="sgemath26-panel sgemath26-no-print">
+    <h3>1. School, Teacher, Class &amp; Duration Details</h3>
+    <div class="sgemath26-grid">
+      <div class="sgemath26-field">
+        <label for="sgemath26-school">School Name</label>
+        <input type="text" id="sgemath26-school" placeholder="e.g., Govt. Higher Primary School">
+      </div>
+      <div class="sgemath26-field">
+        <label for="sgemath26-teacher">Subject Teacher Name</label>
+        <input type="text" id="sgemath26-teacher" placeholder="e.g., Mr. / Mrs. Teacher Name">
+      </div>
+      <div class="sgemath26-field">
+        <label for="sgemath26-class">Select Class (4 to 10)</label>
+        <select id="sgemath26-class">
+          <option value="4">Class 4</option>
+          <option value="5">Class 5</option>
+          <option value="6" selected="">Class 6</option>
+          <option value="7">Class 7</option>
+          <option value="8">Class 8</option>
+          <option value="9">Class 9</option>
+          <option value="10">Class 10</option>
+        </select>
+      </div>
+      <div class="sgemath26-field">
+        <label for="sgemath26-days">Select Action Plan Duration</label>
+        <select id="sgemath26-days">
+          <option value="5">5-Day Action Plan</option>
+          <option value="10">10-Day Action Plan</option>
+          <option value="15" selected="">15-Day Action Plan</option>
+          <option value="20">20-Day Action Plan</option>
+          <option value="30">30-Day Action Plan</option>
+        </select>
+      </div>
+      <div class="sgemath26-field">
+        <label for="sgemath26-from">From Date</label>
+        <input type="date" id="sgemath26-from">
+      </div>
+      <div class="sgemath26-field">
+        <label for="sgemath26-to">To Date</label>
+        <input type="date" id="sgemath26-to">
+      </div>
+    </div>
+  </div>
 
-</style>
-</head>
-<body>
-<div id="sgM5LbaWrapper">
+  <!-- STEP 2: LEARNING OUTCOME TABS -->
+  <div class="sgemath26-panel sgemath26-no-print">
+    <h3>2. Select Learning Outcome (LO) &amp; Generate Action Plan</h3>
+    <div id="sgemath26-loTabs" class="sgemath26-tabs"></div>
+    <div id="sgemath26-loDesc" class="sgemath26-lo-note">Select a Learning Outcome from the tabs above.</div>
+    <div class="sgemath26-actions">
+      <button type="button" class="sgemath26-btn sgemath26-btn-teal" onclick="sgemath26_generatePlan()">Generate Day-Wise Action Plan</button>
+      <button type="button" class="sgemath26-btn sgemath26-btn-green" onclick="sgemath26_printPlan()">Print / Save Action Plan PDF</button>
+      <button type="button" class="sgemath26-btn sgemath26-btn-light" onclick="sgemath26_reset()">Reset Form</button>
+    </div>
+  </div>
 
+  <!-- OUTPUT AREA -->
+  <div id="sgemath26-plan-wrap" class="sgemath26-print-area sgemath26-hidden">
+    <div id="sgemath26-plan-content"></div>
+  </div>
 
-
-<div class="sg5-app-shell">
-    
-    <!-- HEADER -->
-    <header class="sg5-hero-banner">
-        <div class="sg5-brand-flex">
-            <div class="sg5-logo-icon">📘</div>
-            <h2 class="sg5-brand-title">SmartGuruji</h2>
-        </div>
-        <h3 class="sg5-main-heading">इयत्ता 5 वी (गणित) – LBA प्रश्नपत्रिका जनरेटर</h3>
-        <div class="sg5-tags">
-            <span class="sg5-tag">📝 LBA आधारित</span>
-            <span class="sg5-tag">🎯 10 गुण</span>
-            <span class="sg5-tag">📄 A4 Print</span>
-            <span class="sg5-tag">✍️ मराठी माध्यम</span>
-        </div>
-    </header>
-
-    <!-- WORKSPACE -->
-    <section class="sg5-workspace">
-        <div class="sg5-input-grid">
-            
-            <!-- School Name -->
-            <div class="sg5-form-group">
-                <div class="sg5-label-row">
-                    <span class="sg5-step-badge">01</span>
-                    <label class="sg5-form-label">शाळेचे नाव (School Name)</label>
-                </div>
-                <input type="text" id="sg5School" class="sg5-control" placeholder="उदा. सरकारी उच्च प्राथमिक शाळा">
-            </div>
-
-            <!-- Marks Selection -->
-            <div class="sg5-form-group">
-                <div class="sg5-label-row">
-                    <span class="sg5-step-badge">02</span>
-                    <label class="sg5-form-label">गुण निवडा (Marks)</label>
-                </div>
-                <select id="sg5Marks" class="sg5-control">
-                    <option value="10">10 गुण (10 Marks)</option>
-                </select>
-            </div>
-
-            <!-- Select Topic -->
-            <div class="sg5-form-group">
-                <div class="sg5-label-row">
-                    <span class="sg5-step-badge">03</span>
-                    <label class="sg5-form-label">पाठ निवडा (Select Chapter)</label>
-                </div>
-                <select id="sg5Chapter" class="sg5-control">
-                    <option value="1">1. 5 अंकी संख्या</option>
-                    <option value="2">2. बेरीज</option>
-                    <option value="3">3. वजाबाकी</option>
-                    <option value="4">4. अवयव आणि पट</option>
-                    <option value="5">5. अपूर्णांक</option>
-                    <option value="6">6. कोन</option>
-                    <option value="7">7. वर्तुळ रचना</option>
-                    <option value="8">8. लांबी</option>
-                    <option value="9">9. परिमिती आणि क्षेत्रफळ</option>
-                    <option value="10">10. माहिती संकलन व विवरण</option>
-                    <option value="11">11. गुणाकार</option>
-                    <option value="12">12. भागाकार</option>
-                    <option value="13">13. बौद्धिक अंकगणित</option>
-                    <option value="14">14. दशांश अपूर्णांक</option>
-                    <option value="15">15. आर्थिक व्यवहार (पैसे)</option>
-                    <option value="16">16. वजन आणि घनफळ</option>
-                    <option value="17">17. वेळ</option>
-                    <option value="18">18. सममितीय आकृत्या</option>
-                    <option value="19">19. त्रिमितीय आकृत्या</option>
-                    <option value="20">20. आकृतीबंध</option>
-                </select>
-            </div>
-            
-            
-            
-        </div>
-
-        <!-- ACTIONS -->
-        <div class="sg5-actions-panel">
-            <button id="sg5BtnGenerate" class="sg5-btn sg5-btn-generate">📄 पेपर तयार करा</button>
-            <button id="sg5BtnKey" class="sg5-btn sg5-btn-key" disabled="">🔑 उत्तरतालिका दाखवा/लपवा</button>
-            <button id="sg5BtnPreview" class="sg5-btn sg5-btn-preview" disabled="">👁️ Preview पाहा</button>
-            <button id="sg5BtnPrint" class="sg5-btn sg5-btn-print" disabled="">🖨️ Print / Save PDF</button>
-        </div>
-    </section>
-
-    <!-- PREVIEW AREA (QUESTION PAPER) -->
-    <section id="sg5PreviewArea" class="sg5-preview-section">
-        <div id="sg5PaperTarget" class="sg5-a4-sheet">
-            <!-- JS Will Inject Question Paper Here -->
-        </div>
-    </section>
-
+  <!-- TEACHER GUIDELINES -->
+  <div class="sgemath26-panel sgemath26-no-print">
+    <h3>3. Teacher Guidelines for FLN Mathematics</h3>
+    <ul class="sgemath26-checklist">
+      <li><b>Ability Grouping:</b> For students in Classes 4 to 10 who have not yet achieved <b>LO-1</b> (Number Sense), start with LO-1 remedial practice before progressing sequentially to LO-2, LO-3, and LO-4.</li>
+      <li><b>Number Range Compliance:</b> Keep all practice within <b>1 to 999 (3-digit)</b> for Classes 4–5 and <b>1 to 9999 (4-digit)</b> for Classes 6–10 across operations, word problems, and daily-life applications.</li>
+      <li><b>Daily Oral Drill:</b> Dedicate at least 10 minutes daily to oral mental maths aligned with the FLN oral stages: (3-5), (3-6), (7-9), (11-14), and (16-19).</li>
+    </ul>
+  </div>
 </div>
 
-
-</div>
 <script>
-(function(){
-    "use strict";
-    if(window.__SG5MathsLbaLoaded) return;
-    window.__SG5MathsLbaLoaded = true;
+(function () {
+  "use strict";
 
-    /* DATABASE: Framework for Class 5 Maths Marathi Medium PDF Content */
-    /* 10 Marks Format: MCQ (2x1) + Fill/Short (2x1) + Solve (2x2) + Word Problem (1x2) = 10 Marks */
-    
-    var DB = {
-        "1": {
-            title: "5 अंकी संख्या",
-            mcq: [
-                { q: "१. 70,000 मधील दहा हजाराचे गट.", opts: ["2", "8", "7", "6"], ans: "7" },
-                { q: "२. 93,415 मधील 9 ची स्थानिक किंमत-", opts: ["9", "90000", "900", "9000"], ans: "90000" }
-            ],
-            fill: [
-                { q: "१. 75,384 च्या मागील संख्या लिहा.", ans: "75383" },
-                { q: "२. पस्तीस हजार चारशे बारा हे अंकात लिहा.", ans: "35,412" }
-            ],
-            solve: [
-                { q: "१. अधोरेखित अंकाची स्थानिक किंमत आणि दर्शनी किंमत लिहा: 82471 (येथे 8 अधोरेखित आहे)", ans: "स्थानिक किंमत: 80000, दर्शनी किंमत: 8" },
-                { q: "२. उतरत्या क्रमात लिहा: 32,654,  43,765,  21,435,  54,786", ans: "54,786,  43,765,  32,654,  21,435" }
-            ],
-            long: [
-                { q: "१. खालील संख्या विस्तार रूपात लिहा: 95,361", ans: "9 x 10,000 + 5 x 1,000 + 3 x 100 + 6 x 10 + 1 x 1" }
-            ]
-        },
-        "2": {
-            title: "बेरीज",
-            mcq: [
-                { q: "१. 20,000 + 30,000 = ?", opts: ["50,000", "60,000", "20,000", "40,000"], ans: "50,000" },
-                { q: "२. 40,000 + 12,000 = ?", opts: ["62,000", "52,000", "32,000", "12,000"], ans: "52,000" }
-            ],
-            fill: [
-                { q: "१. 69,000 + _____ = 70,000", ans: "1,000" },
-                { q: "२. 38,000 + 2,000 = _____", ans: "40,000" }
-            ],
-            solve: [
-                { q: "१. बेरीज करा: 36,417 + 32,532 = ?", ans: "68,949" },
-                { q: "२. किंमत काढा: 25,700 + 2,246 + 16,413 = ?", ans: "44,359" }
-            ],
-            long: [
-                { q: "१. रामनहळळीची लोकसंख्या 12,389 आणि सोमनहळळीची लोकसंख्या 11,089 आहे. दोन्ही गावाची एकूण लोकसंख्या किती ?", ans: "23,478" }
-            ]
-        },
-        "3": {
-            title: "वजाबाकी",
-            mcq: [
-                { q: "१. 26235 - 12124 = 14111 ह्यामधील व्यवकलक कोणता?", opts: ["14111", "12124", "26235", "यापैकी नाही"], ans: "12124" },
-                { q: "२. वजा करावयाच्या संख्येला काय म्हणतात?", opts: ["व्यवकल्य", "व्यवकलक", "गुणक", "बाकी"], ans: "व्यवकलक" }
-            ],
-            fill: [
-                { q: "१. 40000 - 16543 = _____", ans: "23457" },
-                { q: "२. 20000 - 8625 = _____", ans: "11375" }
-            ],
-            solve: [
-                { q: "१. वजाबाकी करा: 42695 - 20746", ans: "21949" },
-                { q: "२. 67215 मधून किती वजा केल्यास 28941 होतात?", ans: "38274" }
-            ],
-            long: [
-                { q: "१. दोन संख्यांची बेरीज 87065 आहे. त्यामधील एक संख्या 49726 आहे तर दुसरी संख्या शोधा.", ans: "37339" }
-            ]
-        },
-        "4": {
-            title: "अवयव आणि पट",
-            mcq: [
-                { q: "१. खालीलपैकी 8 ची पट", opts: ["2", "6", "32", "4"], ans: "32" },
-                { q: "२. 15 चे अवयव कोणते?", opts: ["4, 3, 6, 5", "1, 2, 3, 4", "1, 3, 5, 15", "2, 4, 6, 8"], ans: "1, 3, 5, 15" }
-            ],
-            fill: [
-                { q: "१. 2 ही संख्या _________ आहे.", ans: "अविभाज्य" },
-                { q: "२. 10 ही संख्या _________ आहे.", ans: "भाज्य" }
-            ],
-            solve: [
-                { q: "१. 20 आणि 30 मधील तीनच्या पटीतील सर्व संख्या लिहा.", ans: "21, 24, 27" },
-                { q: "२. 6 आणि 15 चे सामायिक अवयव लिहा.", ans: "1, 3" }
-            ],
-            long: [
-                { q: "१. 48 चा अवयव वृक्ष तयार करा.", ans: "48 चे अवयव: 6 x 8, पुढे 6 चे 2 x 3 आणि 8 चे 2 x 4 (किंवा 2 x 2 x 2)." }
-            ]
-        },
-        "5": {
-            title: "अपूर्णांक",
-            mcq: [
-                { q: "१. 2/4 ह्या अपूर्णांकातील अंश कोणता?", opts: ["4", "2/4", "2", "4/2"], ans: "2" },
-                { q: "२. अर्धा हे अपूर्णांकात असे लिहितात-", opts: ["1/3", "2/3", "2/4", "1/2"], ans: "1/2" }
-            ],
-            fill: [
-                { q: "१. 6/12 चे संक्षिप्त रूप ________ आहे.", ans: "1/2" },
-                { q: "२. 3/7 मधील अंश ________ आहे.", ans: "3" }
-            ],
-            solve: [
-                { q: "१. दोन षष्ठमांश अंकात लिहा.", ans: "2/6" },
-                { q: "२. 12 चे 1/3 भाग म्हणजे किती?", ans: "4" }
-            ],
-            long: [
-                { q: "१. राजूने त्याच्याकडील 12 चॉकलेटपैकी 2/6 भाग आपल्या मित्राला दिला. तर राजूने मित्राला दिलेल्या चॉकलेटची संख्या किती?", ans: "4 चॉकलेट" }
-            ]
-        },
-        "6": {
-            title: "कोन",
-            mcq: [
-                { q: "१. घड्याळात 6.00 वाजले असताना काट्यांमधील कोन किती असतो?", opts: ["120°", "45°", "180°", "90°"], ans: "180°" },
-                { q: "२. सरळकोनाचे माप किती?", opts: ["80°", "90°", "45°", "180°"], ans: "180°" }
-            ],
-            fill: [
-                { q: "१. 90° पेक्षा कमी असलेल्या कोनाला ________ कोन म्हणतात.", ans: "लघुकोन" },
-                { q: "२. 90° च्या कोनाला ________ म्हणतात.", ans: "काटकोन" }
-            ],
-            solve: [
-                { q: "१. विशाल कोन 180 अंशाचा असतो. (चूक की बरोबर ओळखा)", ans: "चूक" },
-                { q: "२. घड्याळात 3 वाजले की 90 अंशाचा कोन दर्शवितो. (चूक की बरोबर ओळखा)[span_40][span_40]", ans: "बरोबर" }
-            ],
-            long: [
-                { q: "१. मापांच्या आधारे खालील कोनांचे वर्गीकरण करा: 110°, 90°, 15°, 180°", ans: "लघुकोन: 15°, काटकोन: 90°, विशालकोन: 110°, सरळकोन: 180°" }
-            ]
-        },
-        "7": {
-            title: "वर्तुळ रचना",
-            mcq: [
-                { q: "१. केंद्रबिंदूपासून परिघावरील बिंदूला जोडणारी रेषा म्हणजे काय?", opts: ["त्रिज्या", "व्यास", "ज्या", "वर्तुळखंड"], ans: "त्रिज्या" },
-                { q: "२. वर्तुळाला ________ नसतात.", opts: ["बिंदू", "त्रिज्या", "कडा", "परिघ"], ans: "कडा" }
-            ],
-            fill: [
-                { q: "१. एका वर्तुळाला फक्त एकच ________ असते.", ans: "केंद्रबिंदू" },
-                { q: "२. त्रिज्या व्यासाच्या ________ असते.", ans: "अर्धी" }
-            ],
-            solve: [
-                { q: "१. वर्तुळ म्हणजे काय?", ans: "एका प्रतलातील एका निश्चित बिंदूपासून समान अंतरावर काढलेली वक्राकार रेषा." },
-                { q: "२. वर्तुळातील त्रिज्यांची संख्या किती असते?", ans: "असंख्य" }
-            ],
-            long: [
-                { q: "१. भूमिती टूलबॉक्समधील साधनांची नावे सांगा.", ans: "मोजपट्टी, विभाजक, कैवार, कोनमापक, त्रिकोणी गुण्या." }
-            ]
-        },
-        "8": {
-            title: "लांबी",
-            mcq: [
-                { q: "१. वस्तूची लांबी मोजण्याचे प्रमाणित एकक कोणते?", opts: ["कि. मी.", "मीटर", "सें. मी.", "मी. मी."], ans: "मीटर" },
-                { q: "२. लांबी 9 कि.मी. म्हणजे किती मीटर?", opts: ["90 मी.", "9000 मी", "900 मी", "9 मी"], ans: "9000 मी" }
-            ],
-            fill: [
-                { q: "१. 642 सें.मी. म्हणजे ________ मीटर.", ans: "6.42" },
-                { q: "२. 1 किलोमीटर = ________ मीटर.", ans: "1000" }
-            ],
-            solve: [
-                { q: "१. 15 कि.मी.चे मीटर मध्ये रूपांतर करा.", ans: "15000 मी" },
-                { q: "२. 429 सेंटीमीटरचे मीटर मध्ये रूपांतर करा.", ans: "4.29 मी" }
-            ],
-            long: [
-                { q: "१. 22 मी. 71 सें. मी. व 14 मी. 30 सें. मी. ची बेरीज करा.", ans: "37 मी. 01 सें. मी." }
-            ]
-        },
-        "9": {
-            title: "परिमिती आणि क्षेत्रफळ",
-            mcq: [
-                { q: "१. आयताच्या विरुद्ध बाजू समान असतात.", opts: ["बरोबर", "चूक", "सांगता येत नाही", "पर्याय नाही"], ans: "बरोबर" },
-                { q: "२. 5 सेंटिमीटर बाजू असणाऱ्या चौरसाची परिमिती किती?", opts: ["12 सें.मी.", "20 सें.मी.", "15 सें.मी.", "6 सें.मी."], ans: "20 सें.मी." }
-            ],
-            fill: [
-                { q: "१. आयताची परिमिती = 2 x (________).", ans: "लांबी + रुंदी" },
-                { q: "२. चौरसाची परिमिती त्याच्या लांबीच्या ________ पट असते.", ans: "4" }
-            ],
-            solve: [
-                { q: "१. एका चौरसाकार मैदानाची लांबी 80 मीटर आहे तर परिमिती काढा.", ans: "320 मीटर" },
-                { q: "२. चौरसाकार पत्र्याची लांबी 21 सेमी आहे, तर क्षेत्रफळ काढा.", ans: "441 चौ. सें. मी." }
-            ],
-            long: [
-                { q: "१. एका आयताकार शेताची लांबी 150 मी. व रुंदी 120 मी. आहे तर त्या शेताचे क्षेत्रफळ किती?", ans: "18000 चौ.मी." }
-            ]
-        },
-        "10": {
-            title: "माहिती संकलन व विवरण",
-            mcq: [
-                { q: "१. संग्रहित माहिती चित्र रूपात दाखवण्यासाठी आवश्यक असणारी गोष्ट.", opts: ["चित्र", "नकाशा", "चित्रालेख", "आलेख"], ans: "चित्रालेख" },
-                { q: "२. माहिती उभ्या सरळ किंवा आडव्या स्तंभामध्ये दाखवण्याऱ्या आलेख.", opts: ["कच्चा आलेख", "स्तंभालेख", "चित्रालेख", "चौकआलेख"], ans: "स्तंभालेख" }
-            ],
-            fill: [
-                { q: "१. चित्रालेख म्हणजे काय?", ans: "संग्रहित माहिती चित्ररूपाने दाखवणे" },
-                { q: "२. 1 वर्तुळ = 5 विद्यार्थी, तर 4 वर्तुळे = ________ विद्यार्थी.", ans: "20" }
-            ],
-            solve: [
-                { q: "१. योग्य क्रम लावा: माहिती संग्रह, कोष्टक, वर्गीकरण, विश्लेषण", ans: "माहिती संग्रह, वर्गीकरण, कोष्टक, विश्लेषण" },
-                { q: "२. रवीकडे 10 चेंडू आणि राजूकडे 5 चेंडू आहेत. (1 चित्र = 5 चेंडू) हे चित्रालेखात कसे दाखवाल?", ans: "रवी = 2 चित्रे, राजू = 1 चित्र" }
-            ],
-            long: [
-                { q: "१. स्तंभालेख तयार करण्यासाठी वापरण्यात येणाऱ्या पायऱ्या कोणत्या?", ans: "काटकोनात छेदणाऱ्या रेषा काढणे, समान रुंदीचे स्तंभ घेणे, योग्य प्रमाण घेणे, स्तंभांना नाव आणि रंग देणे." }
-            ]
-        },
-        "11": {
-            title: "गुणाकार",
-            mcq: [
-                { q: "१. एका संख्येला दुसऱ्या संख्येने गुणले असता येणाऱ्या संख्येला काय म्हणतात?", opts: ["भागाकार", "बेरीज", "गुणाकार", "वजाबाकी"], ans: "गुणाकार" },
-                { q: "२. (4 x 5) x 3 = ?", opts: ["40", "90", "80", "60"], ans: "60" }
-            ],
-            fill: [
-                { q: "१. 30 x 700 = ________", ans: "21000" },
-                { q: "२. 156 x 137 चा गुणाकार ________ येतो.", ans: "21372" }
-            ],
-            solve: [
-                { q: "१. गुणाकार शोधा: 10093 x 3", ans: "30279" },
-                { q: "२. गुणाकार शोधा: 8261 x 8", ans: "66088" }
-            ],
-            long: [
-                { q: "१. एका शाळेत 28 खोल्या आहेत, प्रत्येक खोलीत 32 विद्यार्थी आहेत, तर त्या शाळेत एकूण विद्यार्थी किती ?", ans: "896 विद्यार्थी" }
-            ]
-        },
-        "12": {
-            title: "भागाकार",
-            mcq: [
-                { q: "१. वस्तूंना समान प्रमाणात विभागण्याच्या प्रक्रियेला काय म्हणतात?", opts: ["बेरीज", "वजाबाकी", "गुणाकार", "भागाकार"], ans: "भागाकार" },
-                { q: "२. भाज्य = भाजक x ________ + बाकी", opts: ["भाज्य", "भागाकार", "शेष", "शून्य"], ans: "भागाकार" }
-            ],
-            fill: [
-                { q: "१. 64 ÷ 4 या क्रियेतील भागाकार ________ येतो.", ans: "16" },
-                { q: "२. 360 ÷ 9 ही क्रिया केल्यानंतर येणारी बाकी ________ आहे.", ans: "0" }
-            ],
-            solve: [
-                { q: "१. उदाहरणे सोडवा: 648 ÷ 12 = ?", ans: "54" },
-                { q: "२. उदाहरणे सोडवा: 3647 ला 9 ने भाग द्या.", ans: "भागाकार 405, बाकी 2" }
-            ],
-            long: [
-                { q: "१. एका शिंप्याकडे 18 मीटर शर्टाचे कापड आहे. त्यातून त्याने 9 शर्ट शिवले. तर प्रत्येक शर्ट शिवण्यासाठी लागणारे कापड किती ?", ans: "2 मीटर" }
-            ]
-        },
-        "13": {
-            title: "बौद्धिक अंकगणित",
-            mcq: [
-                { q: "१. 395 ची दशक स्थानापर्यंत अंदाजे किंमत सांगा.", opts: ["300", "400", "350", "390"], ans: "400" },
-                { q: "२. 1275 ची शतक स्थानापर्यंत अंदाजे किंमत सांगा.", opts: ["1300", "1280", "1250", "1000"], ans: "1300" }
-            ],
-            fill: [
-                { q: "१. 583 ची दशसहस्त्र स्थानापर्यंतची अंदाजे किंमत ________ आहे.", ans: "0" },
-                { q: "२. 2837 ची दशक स्थानापर्यंतची अंदाजे किंमत ________ आहे.", ans: "2840" }
-            ],
-            solve: [
-                { q: "१. 2462 आणि 3487 यांच्या बेरजेची दशक स्थानापर्यंत अंदाजे किंमत काढा.", ans: "5950" },
-                { q: "२. 1249 आणि 48 यांच्या गुणाकाराची कमाल स्थानापर्यंत अंदाजे किंमत काढा.", ans: "50000" }
-            ],
-            long: [
-                { q: "१. 86,853 आणि 47,829 यांच्या वजाबाकीची शतक स्थानापर्यंत अंदाजे किंमत काढा.", ans: "39100" }
-            ]
-        },
-        "14": {
-            title: "दशांश अपूर्णांक",
-            mcq: [
-                { q: "१. 1/2 ही संख्या दशांशात लिहा.", opts: ["0.2", "0.5", "1.2", "0.05"], ans: "0.5" },
-                { q: "२. 'शून्य बिंदू एक दोन' हे अंकात लिहा.", opts: ["0.012", "0.21", "0.12", "1.20"], ans: "0.12" }
-            ],
-            fill: [
-                { q: "१. 2 रुपये 15 पैसे दशांशात ________ असे लिहितात.", ans: "2.15" },
-                { q: "२. 15 मीटर 6 सेंटीमीटर दशांशात ________ असे लिहितात.", ans: "15.06" }
-            ],
-            solve: [
-                { q: "१. 2/5 चे दशांशात रूपांतर करा.", ans: "0.4" },
-                { q: "२. 108.06 हे अक्षरात लिहा.", ans: "एकशे आठ बिंदू शून्य सहा" }
-            ],
-            long: [
-                { q: "१. खालील अपूर्णांक दशांशात लिहा: 2/10, 3/10, 12/100", ans: "0.2,  0.3,  0.12" }
-            ]
-        },
-        "15": {
-            title: "आर्थिक व्यवहार (पैसे)",
-            mcq: [
-                { q: "१. 1 रुपये = ________ पैसे.", opts: ["10", "100", "1000", "50"], ans: "100" },
-                { q: "२. 12 चॉकलेटस् ची किंमत 96 रुपये असल्यास एका चॉकलेटची किंमत?", opts: ["6", "7", "8", "9"], ans: "8" }
-            ],
-            fill: [
-                { q: "१. 5.20 रुपये - 2.10 रुपये = ________ रुपये", ans: "3.10" },
-                { q: "२. 26.10 रुपये x 2 = ________ रुपये", ans: "52.20" }
-            ],
-            solve: [
-                { q: "१. 325 पैसे रुपयांमध्ये लिहिल्यास कसे लिहाल?", ans: "3.25 रुपये" },
-                { q: "२. एका पिशवीची किंमत 15.20 रुपये असल्यास अशा 6 पिशव्यांची किंमत किती ?", ans: "91.20 रुपये" }
-            ],
-            long: [
-                { q: "१. विनोद मोलमजुरी करून सात दिवसांमध्ये 9436 रुपये कमावतो. तर त्याचे एका दिवसाचे उत्पन्न किती ?", ans: "1348 रुपये" }
-            ]
-        },
-        "16": {
-            title: "वजन आणि घनफळ",
-            mcq: [
-                { q: "१. 1 किलोग्रॅम = ________ ग्रॅम", opts: ["10", "100", "1000", "10000"], ans: "1000" },
-                { q: "२. 1 लिटर = ________ मिलिलिटर", opts: ["10", "100", "1000", "10000"], ans: "1000" }
-            ],
-            fill: [
-                { q: "१. अर्धा किलोग्रॅम = ________ ग्रॅम.", ans: "500" },
-                { q: "२. 1 क्विंटल = ________ किलोग्रॅम.", ans: "100" }
-            ],
-            solve: [
-                { q: "१. बेरीज करा: 4 किलोग्रॅम 250 ग्रॅम आणि 12 किलोग्रॅम 355 ग्रॅम.", ans: "16 किलोग्रॅम 605 ग्रॅम" },
-                { q: "२. 4 किलोलीटर द्रवाचे लिटरमध्ये रूपांतर करा.", ans: "4000 लिटर" }
-            ],
-            long: [
-                { q: "१. एका पोत्यात 20 किलोग्रॅम रवा भरलेला आहे. तर 140 किलोग्रॅम रव्यासाठी किती पिशव्या लागतील ?", ans: "7 पिशव्या" }
-            ]
-        },
-        "17": {
-            title: "वेळ",
-            mcq: [
-                { q: "१. एका मिनिटात किती सेकंद असतात ?", opts: ["30", "60", "90", "120"], ans: "60" },
-                { q: "२. एका वर्षात किती महिने असतात?", opts: ["10", "11", "12", "15"], ans: "12" }
-            ],
-            fill: [
-                { q: "१. सकाळी 7 ते दुपारी 2 पर्यंत किती तास असतात ?", ans: "7 तास" },
-                { q: "२. 90 मिनिटे म्हणजे किती तास आणि मिनिटे ?", ans: "1 तास 30 मिनिटे" }
-            ],
-            solve: [
-                { q: "१. बेरीज करा: 4 तास 40 मिनिटे आणि 6 तास 30 मिनिटे.]]", ans: "11 तास 10 मिनिटे" },
-                { q: "२. 1 तास 40 मिनिटे फक्त सेकंदात मोजा.", ans: "6000 सेकंद" }
-            ],
-            long: [
-                { q: "१. श्याम सकाळी 9:00 वाजता ऑफिसला येतो आणि 8 तास ऑफिसमध्ये काम करतो. तर तो संध्याकाळी किती वाजता ऑफिसमधून निघतो?", ans: "संध्याकाळी 5:00 वाजता" }
-            ]
-        },
-        "18": {
-            title: "सममितीय आकृत्या",
-            mcq: [
-                { q: "१. सममितीय आकृत्यांना काय काढता येतो?", opts: ["त्रिज्या", "सममिती अक्ष", "केंद", "व्यास"], ans: "सममिती अक्ष" },
-                { q: "२. इंग्रजीतील M हे अक्षर सममितीय आहे का?", opts: ["होय", "नाही", "सांगता येत नाही", "कधी कधी"], ans: "होय" }
-            ],
-            fill: [
-                { q: "१. आयताला किती सममिती अक्ष असतात?", ans: "2" },
-                { q: "२. चौरसाला किती सममिती अक्ष असतात?", ans: "4" }
-            ],
-            solve: [
-                { q: "१. 1/2 गोल फिरवील्यानंतर पूर्वीसारख्याच दिसणाऱ्या 2 आकृत्यांची नावे सांगा.", ans: "आयत, वर्तुळ" },
-                { q: "२. कोणतेही २ सममितीय आकारांची उदाहरणे द्या.", ans: "फुलपाखरू, चौरस" }
-            ],
-            long: [
-                { q: "१. इंग्रजीतील कोणत्या मोठ्या अक्षरांना 1/2 वळण दिल्यावर आकार बदलत नाही?", ans: "H, I, O, X" }
-            ]
-        },
-        "19": {
-            title: "त्रिमितीय आकृत्या",
-            mcq: [
-                { q: "१. घनाच्या पृष्ठभागांची संख्या किती असते?", opts: ["4", "6", "8", "12"], ans: "6" },
-                { q: "२. वृत्तचितीच्या पृष्ठांची संख्या किती असते?", opts: ["1", "2", "3", "4"], ans: "3" }
-            ],
-            fill: [
-                { q: "१. घनायताला ________ कडा असतात.", ans: "12" },
-                { q: "२. शंकूच्या शिरोबिंदूंची संख्या ________ आहे.", ans: "1" }
-            ],
-            solve: [
-                { q: "१. घनायताची दोन उदाहरणे द्या.", ans: "वीट, पुस्तक (किंवा पेटी)" },
-                { q: "२. वृत्तचितीची दोन उदाहरणे द्या.", ans: "पाईप, डबा" }
-            ],
-            long: [
-                { q: "१. वृत्तचितीतील समतल आणि वक्राकार पृष्ठभागांची संख्या सांगा.", ans: "2 समतल पृष्ठभाग आणि 1 वक्राकार पृष्ठभाग" }
-            ]
-        },
-        "20": {
-            title: "आकृतीबंध",
-            mcq: [
-                { q: "१. आकृतीबंध पूर्ण करा: 1, 3, 6, 10, ____", opts: ["12", "14", "15", "16"], ans: "15" },
-                { q: "२. वर्ग संख्या आकृतीबंध पूर्ण करा: 1, 4, 9, 16, ____", opts: ["20", "24", "25", "36"], ans: "25" }
-            ],
-            fill: [
-                { q: "१. 30, 35, 40, ________", ans: "45" },
-                { q: "२. 21, 20, 19, ________", ans: "18" }
-            ],
-            solve: [
-                { q: "१. पहिल्या चार त्रिकोणी संख्या लिहा.", ans: "1, 3, 6, 10" },
-                { q: "२. पहिल्या चार वर्ग संख्या लिहा.", ans: "1, 4, 9, 16" }
-            ],
-            long: [
-                { q: "१. खाली दिलेल्या वर्ग संख्यांना क्रमवार विषम संख्यांच्या बेरजेच्या स्वरूपात व्यक्त करा: 4, 9", ans: "4 = 1+3  आणि  9 = 1+3+5" }
-            ]
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  /* ---------- LEARNING OUTCOMES METADATA (ANALYSED FROM FLN CHARTS) ---------- */
+  const LOs = {
+    lo1: {
+      short: "LO-1: Digit & Number Stage",
+      title: "FLN LO-1: Read, write, and understand 3-digit numbers (Classes 4-5) / 4-digit numbers (Classes 6-10).",
+      stages: "Identify/Read | Write | Understand (Place Value) | Oral (3-5) & (7-9) [Classes 4-5: 1-99, 100-999 | Classes 6-10: 1-999, 100-9999]",
+      goal: "Build strong number recognition, accurate writing, place-value understanding, and mental number fluency."
+    },
+    lo2: {
+      short: "LO-2: Basic Operations Stage",
+      title: "FLN LO-2: Perform addition, subtraction, multiplication, and division of at least 3-digit (Classes 4-5) / 4-digit (Classes 6-10) numbers.",
+      stages: "Addition (1-4 digit, Oral 11-14) | Subtraction (1-4 digit, Oral 16-19) | Multiplication (1-3 digit, Oral 3-6) | Division (1-4 digit, Oral 7-9)",
+      goal: "Develop accuracy, speed, and conceptual clarity in all four fundamental arithmetic operations."
+    },
+    lo3: {
+      short: "LO-3: Word Problems Stage",
+      title: "FLN LO-3: Solve word problems using the four basic mathematical operations.",
+      stages: "Word Problems: Addition | Subtraction | Multiplication | Division | Oral (11-14) [Classes 4-5: 1-999 | Classes 6-10: 1-9999]",
+      goal: "Read and comprehend real-world story problems, identify the correct operation, and compute accurate answers."
+    },
+    lo4: {
+      short: "LO-4: Daily Life Application Stage",
+      title: "FLN LO-4: Apply mathematical operations in daily life (Time, Money, Measurement, and Data).",
+      stages: "Daily Life Applications: Time | Money | Measurement | Data | Oral (16-19) [Classes 4-5: 1-999 | Classes 6-10: 1-9999]",
+      goal: "Use mathematics practically in reading clocks/calendars, handling money, measuring length/weight/capacity, and interpreting data."
+    }
+  };
+
+  const loKeys = ["lo1", "lo2", "lo3", "lo4"];
+
+  /* ---------- 15 ACTIVITIES PER LO (DIFFERENTIATED 4-5 vs 6-10) ---------- */
+  const activitiesDB = {
+    lo1: {
+      "4-5": [
+        ["Identify & Read Numbers (1 to 99)", "Use bead strings and stick bundles to identify and read 2-digit numbers aloud.", "Bead String & Sticks", "Recognition"],
+        ["Writing Numbers (1 to 99)", "Practice writing numbers 1 to 99 in numerals and number names neatly.", "Number Cards", "Writing Accuracy"],
+        ["Ones & Tens Place Value", "Break 2-digit numbers into Tens and Ones using expanded form.", "Place Value Chart", "Concept Clarity"],
+        ["Oral Number Drill (3-5)", "Ask before, after, and between numbers within 1 to 99 orally.", "Oral Question Bank", "Oral (3-5)"],
+        ["Concept of 100 (One Hundred)", "Demonstrate that 10 Tens make 1 Hundred (100) using Base-10 blocks.", "Base-10 Blocks", "Hundred Concept"],
+        ["Identify & Read (100 to 999)", "Write 3-digit numbers on the board for group and individual reading practice.", "Number Strip", "3-Digit Reading"],
+        ["Dictation & Writing (100 to 999)", "Teacher dictates 3-digit numbers (e.g., 405, 789) and students write them in notebooks.", "Notebooks", "Writing Skill"],
+        ["3-Digit Place Value & Expanded Form", "Use Ones, Tens, and Hundreds cards to show place value of 3-digit numbers.", "Place Value Cards", "Understanding"],
+        ["Comparing Numbers (<, >, =)", "Compare pairs of 3-digit numbers to identify greater, smaller, and equal values.", "Worksheet", "Comparison"],
+        ["Ascending & Descending Order", "Arrange sets of 3-digit number cards in increasing and decreasing order.", "Flashcards", "Ordering Skill"],
+        ["Even & Odd Numbers", "Sort 3-digit numbers into even and odd based on the Ones place digit.", "Blackboard", "Classification"],
+        ["Forming Numbers from Digits", "Given 3 digits (e.g., 5, 2, 8), form the greatest and smallest 3-digit numbers.", "Digit Cards", "Logical Thinking"],
+        ["Number Bingo Game", "Play a 100 to 999 Number Bingo game for engaging revision.", "Bingo Sheets", "Active Learning"],
+        ["Oral Number Drill (7-9)", "Oral questions on place value, 10 more/less, and 100 more/less within 100 to 999.", "Oral Cards", "Oral (7-9)"],
+        ["LO-1 Number Sense Assessment", "Check reading, writing, place-value understanding, and oral fluency for 3-digit numbers.", "Assessment Sheet", "LO-1 Mastery"]
+      ],
+      "6-10": [
+        ["Quick Revision (1 to 999)", "Rapid reading, writing, and place-value recap of 3-digit numbers.", "Number Chart", "Revision"],
+        ["Concept of 1000 (One Thousand)", "Demonstrate 10 Hundreds = 1 Thousand (1000) using a place value table.", "Place Value Table", "Thousand Concept"],
+        ["Identify & Read (100 to 9999)", "Practice fluent reading of 4-digit numbers including zero placeholders (e.g., 4056, 8900).", "Number Cards", "4-Digit Reading"],
+        ["Writing Numbers (100 to 9999)", "Convert 4-digit numbers from numerals to words and words to numerals.", "Notebooks", "Writing Accuracy"],
+        ["Place Value vs. Face Value", "Distinguish between place value and face value of digits in 4-digit numbers.", "Place Value Cards", "Understanding"],
+        ["Expanded & Standard Form", "Write 4-digit numbers in expanded form (e.g., 5402 = 5000 + 400 + 2) and vice versa.", "Worksheet", "Expanded Form"],
+        ["Oral Number Drill (3-5)", "Oral questions on place value and number comparison within 1 to 999.", "Oral Questions", "Oral (3-5)"],
+        ["Comparing 4-Digit Numbers", "Use <, >, and = symbols to compare 4-digit numbers accurately.", "Blackboard", "Comparison"],
+        ["Ascending & Descending Order", "Arrange 5 four-digit numbers in ascending and descending order.", "Number Strip", "Sequencing"],
+        ["Greatest & Smallest 4-Digit Numbers", "Form greatest and smallest 4-digit numbers using 4 given digits (including 0).", "Digit Cards", "Number Formation"],
+        ["Rounding Off Numbers", "Round 4-digit numbers to the nearest 10, 100, and 1000 using a number line.", "Number Line", "Estimation"],
+        ["Real-Life Number Reading", "Read 4-digit prices, years, and population figures from newspapers or bills.", "Newspapers", "Practical Reading"],
+        ["Peer Number Quiz", "Students work in pairs to dictate and check 4-digit numbers.", "Pair Sheet", "Peer Learning"],
+        ["Oral Number Drill (7-9)", "Oral practice on 100 more/less and 1000 more/less within 100 to 9999.", "Oral Cards", "Oral (7-9)"],
+        ["LO-1 Number Sense Assessment", "Evaluate reading, writing, place value, and oral fluency for 4-digit numbers.", "Assessment Sheet", "LO-1 Mastery"]
+      ]
+    },
+    lo2: {
+      "4-5": [
+        ["1 & 2-Digit Addition (With/Without Carry)", "Practice 1 and 2-digit addition and explain regrouping (carry over) using bundles.", "Stick Bundles", "Addition Base"],
+        ["3-Digit Addition Practice", "Solve 3-digit addition sums with carry over within 1 to 999 (e.g., 456 + 278).", "Worksheet", "3-Digit Addition"],
+        ["Oral Addition Drill (11-14)", "Mental addition of small numbers and multiples of 10 and 100.", "Oral Questions", "Oral (11-14)"],
+        ["1 & 2-Digit Subtraction (Borrowing)", "Demonstrate regrouping/borrowing in 2-digit subtraction using Base-10 blocks.", "Base-10 Blocks", "Subtraction Base"],
+        ["3-Digit Subtraction Practice", "Solve 3-digit subtraction sums including zeros (e.g., 500 - 235) within 1 to 999.", "Worksheet", "3-Digit Subtraction"],
+        ["Oral Subtraction Drill (16-19)", "Rapid oral subtraction of simple numbers within 100.", "Oral Cards", "Oral (16-19)"],
+        ["Multiplication Tables (2 to 10)", "Rhythmic recitation and random dodging of tables from 2 to 10.", "Tables Chart", "Table Speed"],
+        ["1-Digit Multiplication", "Explain multiplication as repeated addition; multiply 2-digit by 1-digit numbers.", "Counters/Beads", "1-Digit Multiply"],
+        ["2-Digit Multiplication (Limit 999)", "Multiply 2-digit by 2-digit numbers keeping product within 999 (e.g., 24 x 15).", "Notebooks", "2-Digit Multiply"],
+        ["3-Digit Multiply & Oral (3-6)", "Multiply 3-digit by 1-digit numbers (e.g., 215 x 4) and conduct oral multiplication (3-6).", "Worksheet", "Oral (3-6)"],
+        ["Division Concept (Equal Sharing)", "Demonstrate division as equal grouping and sharing using real objects.", "Chalk/Marbles", "Division Concept"],
+        ["1-Digit Division (With/Without Remainder)", "Divide 2-digit numbers by 1-digit divisors and identify quotient and remainder.", "Blackboard", "1-Digit Division"],
+        ["2 & 3-Digit Division (1 to 999)", "Divide 3-digit numbers by 1 or 2-digit divisors (e.g., 365 ÷ 5).", "Worksheet", "3-Digit Division"],
+        ["Oral Division Drill (7-9)", "Table-based mental division (e.g., 45 ÷ 5, 100 ÷ 10) asked orally.", "Oral Cards", "Oral (7-9)"],
+        ["LO-2 Basic Operations Assessment", "Assess 3-digit addition, subtraction, multiplication, division, and oral fluency.", "Assessment Sheet", "LO-2 Mastery"]
+      ],
+      "6-10": [
+        ["3 & 4-Digit Addition Practice", "Solve 4-digit addition sums with carry over within 1 to 9999 (e.g., 4567 + 2895).", "Worksheet", "4-Digit Addition"],
+        ["Multi-Number Addition & Oral (11-14)", "Add three 4-digit numbers and practice mental addition of 100/1000 multiples.", "Oral Questions", "Oral (11-14)"],
+        ["3 & 4-Digit Subtraction Practice", "Solve 4-digit subtraction with borrowing across zeros (e.g., 8000 - 3456).", "Worksheet", "4-Digit Subtraction"],
+        ["Checking Subtraction & Oral (16-19)", "Verify subtraction answers using addition and conduct oral subtraction (16-19).", "Blackboard", "Oral (16-19)"],
+        ["Multiplication Tables (2 to 20)", "Speed drill on multiplication tables from 11 to 20.", "Tables Chart", "Table Accuracy"],
+        ["1 & 2-Digit Multiplication Recap", "Rapid practice multiplying 3-digit numbers by 1 and 2-digit numbers.", "Notebooks", "Multiply Speed"],
+        ["3-Digit Multiplication (Limit 9999)", "Solve 3-digit x 2-digit and 4-digit x 1-digit sums within 9999 (e.g., 325 x 24).", "Worksheet", "3/4-Digit Multiply"],
+        ["Multiply by 10, 100, 1000 & Oral (3-6)", "Shortcut multiplication with zeros and oral multiplication drill (3-6).", "Flashcards", "Oral (3-6)"],
+        ["Divisibility Rules (2, 3, 5, 10)", "Teach quick divisibility rules to simplify division calculations.", "Rules Chart", "Division Aid"],
+        ["1 & 2-Digit Division Recap", "Practice dividing 3-digit numbers by 1 and 2-digit divisors.", "Notebooks", "Division Base"],
+        ["3 & 4-Digit Division (1 to 9999)", "Divide 4-digit numbers by 1-digit divisors (e.g., 4824 ÷ 6).", "Worksheet", "4-Digit Division"],
+        ["4-Digit by 2-Digit Division", "Divide 4-digit numbers by 2-digit divisors (e.g., 6480 ÷ 15), including zero in quotient.", "Blackboard", "2-Digit Divisor"],
+        ["Division Verification Formula", "Self-check answers using Dividend = (Divisor x Quotient) + Remainder.", "Notebooks", "Self-Checking"],
+        ["Oral Division (7-9) & Mixed Drill", "Oral division (1000 ÷ 10, 500 ÷ 5) and mixed practice of all four operations.", "Oral Cards", "Oral (7-9)"],
+        ["LO-2 Basic Operations Assessment", "Evaluate 4-digit addition, subtraction, multiplication, division, and oral drills.", "Assessment Sheet", "LO-2 Mastery"]
+      ]
+    },
+    lo3: {
+      "4-5": [
+        ["How to Read Word Problems", "Read slowly and underline 'What is given?' and 'What is asked?' in each problem.", "Problem Cards", "Comprehension"],
+        ["Operation Keywords Chart", "Identify clue words: total/altogether (Addition), left/difference (Subtraction).", "Keyword Chart", "Operation Choice"],
+        ["Addition Word Problems (1-999)", "Solve 3-digit story problems based on school, fruits, and books.", "Worksheet", "Addition Application"],
+        ["Subtraction Word Problems (1-999)", "Solve 3-digit word problems on spending, balance, and comparison.", "Worksheet", "Subtraction Application"],
+        ["Choose the Operation Game", "Read 4 problems in pairs and decide only which operation to use.", "Pair Sheet", "Logical Selection"],
+        ["Multiplication Word Problems", "Solve 'cost of 1 item to cost of many items' problems within 1 to 999.", "Shop Cards", "Multiply Application"],
+        ["Rows & Groups Problems", "Solve visual problems like '15 trees in 1 row, how many in 6 rows?'.", "Picture Cards", "Visual Maths"],
+        ["Division Word Problems", "Solve 'equal sharing' and 'cost of many to cost of 1' problems.", "Notebooks", "Division Application"],
+        ["Sharing & Remainder Problems", "Real-life problems on distributing chocolates/notebooks and finding what is left.", "Real Objects", "Remainder Meaning"],
+        ["U-P-S-C Problem Solving Steps", "Follow 4 steps: Understand, Plan, Solve, and Check for every word problem.", "Steps Chart", "Systematic Work"],
+        ["Simple Two-Step Problems", "Solve 2-step problems combining addition followed by subtraction.", "Blackboard", "Multi-Step Logic"],
+        ["Create Your Own Word Problem", "Look at a market picture and frame 1 original word problem.", "Picture Chart", "Creativity"],
+        ["Oral Word Problems (11-14)", "Listen to short story problems and answer mentally without writing.", "Oral Questions", "Oral (11-14)"],
+        ["Group Work & Presentation", "Solve 4 problems in groups; each group explains 1 solution on the board.", "Group Sheet", "Presentation"],
+        ["LO-3 Word Problems Assessment", "Evaluate word problems across all 4 operations plus oral problems (11-14).", "Assessment Sheet", "LO-3 Mastery"]
+      ],
+      "6-10": [
+        ["Deep Analysis of Word Problems", "Extract given data, conditions, and target questions from longer word problems.", "Problem Cards", "Analytical Skill"],
+        ["Addition Word Problems (1-9999)", "4-digit problems on village population, election votes, and total income.", "Worksheet", "Addition Accuracy"],
+        ["Subtraction Word Problems (1-9999)", "4-digit problems on annual savings and population difference between towns.", "Worksheet", "Subtraction Accuracy"],
+        ["Multiplication Word Problems (1-9999)", "Problems on factory production and total cost of a school excursion.", "Notebooks", "Multiply Application"],
+        ["Division Word Problems (1-9999)", "Equal distribution of large amounts and basic Unitary Method problems.", "Notebooks", "Division Application"],
+        ["Mixed Operations (Add + Subtract)", "2-step problems involving bank deposits and withdrawals.", "Scenario Cards", "Multi-Step Maths"],
+        ["Mixed Operations (Multiply + Add)", "Calculate total bill when buying multiple items at different rates.", "Rate List", "Commercial Maths"],
+        ["Mixed Operations (Multiply + Divide)", "Find total production and distribute it equally among several shops.", "Case Study", "Higher Reasoning"],
+        ["Basic Profit & Loss Problems", "Find profit or loss using Cost Price and Selling Price in story problems.", "Business Cards", "Financial Sense"],
+        ["Finding Averages", "Calculate average marks of students or average 5-day shop income.", "Blackboard", "Data Analysis"],
+        ["Fractional Terms in Word Problems", "Apply terms like half, quarter, three-quarters, and one-and-a-half in problems.", "Fraction Cards", "Practical Meaning"],
+        ["Frame Practical Word Problems", "Create realistic 4-digit word problems from given numbers.", "Notebooks", "Creativity"],
+        ["Oral Word Problems (11-14)", "Solve quick daily-life story problems mentally.", "Oral Questions", "Oral (11-14)"],
+        ["Group Discussion & Error Correction", "Solve challenging problems in groups and review common mistakes.", "Group Sheet", "Peer Learning"],
+        ["LO-3 Word Problems Assessment", "Final evaluation of 4-operation word problems and oral problems (11-14).", "Assessment Sheet", "LO-3 Mastery"]
+      ]
+    },
+    lo4: {
+      "4-5": [
+        ["Coins & Currency Notes (Money)", "Hands-on identification of Rs. 1, 2, 5, 10 coins and Rs. 10 to 500 notes.", "Play Money", "Money Recognition"],
+        ["Making Change", "Practice breaking a Rs. 100 note into Rs. 10, 20, and 50 notes.", "Notes & Coins", "Transaction Skill"],
+        ["Classroom Shop (Buy & Balance)", "Buy items within Rs. 1 to 999 and calculate the remaining balance.", "Classroom Shop", "Money Application"],
+        ["Preparing a Simple Bill", "Create a bill for 3-4 items from a rate list and find the total.", "Bill Template", "Bill Reading"],
+        ["Reading a Clock (Time)", "Identify hour/minute hands; read o'clock, half-past, and quarter-past.", "Model Clock", "Time Reading"],
+        ["Reading a Calendar", "Locate months, days, weeks, holidays, and birthdays on a calendar.", "Calendar", "Calendar Skill"],
+        ["Simple Time Duration", "Calculate total school hours between opening time and closing time.", "Blackboard", "Elapsed Time"],
+        ["Measuring Length (cm / m)", "Measure books and pencils with a ruler; learn 1 m = 100 cm.", "Ruler & Tape", "Length Measurement"],
+        ["Measuring Weight (g / kg)", "Learn 1 kg = 1000 g and half kg = 500 g using a balance scale.", "Weighing Scale", "Weight Measurement"],
+        ["Measuring Capacity (L / mL)", "Learn 1 L = 1000 mL; read measurements on milk packets and water bottles.", "Measuring Cup", "Capacity Sense"],
+        ["Data Collection", "Survey classmates' favorite fruits or games and list the counts.", "Record Sheet", "Data Collection"],
+        ["Reading a Pictograph", "Read a simple pictograph to find the highest, lowest, and total counts.", "Pictograph Chart", "Data Reading"],
+        ["Classroom Measurement Activity", "Measure classroom length and table height and record in notebooks.", "Measuring Tape", "Hands-on Skill"],
+        ["Oral Daily-Life Drill (16-19)", "Practical oral questions on time, money, measurement, and data.", "Oral Questions", "Oral (16-19)"],
+        ["LO-4 Daily Life Assessment", "Practical check on time, money, measurement, data, and oral questions (16-19).", "Assessment Sheet", "LO-4 Mastery"]
+      ],
+      "6-10": [
+        ["Time Conversion & 24-Hour Clock", "Convert hours-minutes-seconds and read 24-hour railway timetable formats.", "Train Timetable", "Time Accuracy"],
+        ["Calculating Travel Duration", "Find total journey time from departure and arrival timings.", "Timetable", "Time Application"],
+        ["Bills & Discounts (Money)", "Prepare bills within Rs. 1 to 9999 and subtract simple discounts.", "Purchase Receipt", "Financial Maths"],
+        ["Income, Expenses & Savings", "Prepare a simple monthly family budget and compute savings.", "Budget Sheet", "Financial Planning"],
+        ["Banking & Simple Interest Basics", "Fill a sample bank deposit slip and learn Principal, Rate, and Time.", "Bank Slip", "Banking Awareness"],
+        ["Metric Unit Conversions", "Convert km-m, kg-g, and L-mL using decimal relationships.", "Metric Chart", "Unit Conversion"],
+        ["Perimeter & Area (Measurement)", "Find perimeter and area of a rectangular playground, field, or classroom.", "Measuring Tape", "Geometry Measure"],
+        ["Weight & Rate Calculations", "Given price per 1 kg, find the cost of 2.5 kg or 750 g.", "Market Rate List", "Practical Pricing"],
+        ["Capacity & Water Usage", "Calculate daily water consumption and overhead tank capacity in litres.", "Problem Cards", "Capacity Application"],
+        ["Data & Frequency Table (Tally Marks)", "Collect student height/marks data and organize it using tally marks.", "Record Sheet", "Data Organization"],
+        ["Bar Graph Reading & Drawing", "Read and draw a bar graph for rainfall, crops, or exam marks.", "Graph Paper", "Graph Literacy"],
+        ["Practical Average & Percentage", "Find percentage of exam marks and average monthly expenses.", "Sample Marksheet", "Data Analysis"],
+        ["Weekly Expense Mini-Project", "Record 1 week of household expenses, find total, and represent in a chart.", "Project Notebook", "Real Application"],
+        ["Oral Daily-Life Drill (16-19)", "Quick oral questions on time, money, measurement, and data.", "Oral Questions", "Oral (16-19)"],
+        ["LO-4 Daily Life Assessment", "Final evaluation of time, money, measurement, data, and oral skills (16-19).", "Assessment Sheet", "LO-4 Mastery"]
+      ]
+    }
+  };
+
+  /* ---------- CLASS-WISE DIFFERENTIATION ---------- */
+  function getClassProfile(cls) {
+    if (cls <= 5) {
+      return {
+        group: "4-5",
+        level: "Primary Level (Classes 4-5)",
+        range: "Numbers / Operations / Word Problems / Daily Life: 1 to 999 (At least 3-digit)",
+        strategy: "Use concrete TLM (bead strings, sticks, play money, model clock) for Classes 4 and 5 within the 1 to 999 range. Emphasize hands-on understanding and daily oral drills.",
+        adaptNote: "Keep numbers within 1 to 999; use concrete teaching aids."
+      };
+    } else if (cls <= 8) {
+      return {
+        group: "6-10",
+        level: "Upper Primary Level (Classes 6-8)",
+        range: "Numbers / Operations / Word Problems / Daily Life: 1 to 9999 (At least 4-digit)",
+        strategy: "Use ability grouping for Classes 6 to 8 to master 4-digit (1 to 9999) operations, multi-step word problems, and practical daily-life applications.",
+        adaptNote: "Keep numbers within 1 to 9999; encourage peer checking and verification."
+      };
+    } else {
+      return {
+        group: "6-10",
+        level: "Secondary Level (Classes 9-10)",
+        range: "Numbers / Operations / Word Problems / Daily Life: 1 to 9999 (At least 4-digit)",
+        strategy: "Conduct respectful, fast-track remedial sessions for Classes 9 and 10 focusing on 4-digit computational accuracy, commercial word problems, and graph/budget applications.",
+        adaptNote: "Keep numbers within 1 to 9999; connect to exams and real-world finance."
+      };
+    }
+  }
+
+  let selectedLO = "all";
+
+  /* ---------- INIT LO TABS ---------- */
+  function initTabs() {
+    const container = document.getElementById("sgemath26-loTabs");
+    let html = `<button type="button" class="sgemath26-tab sgemath26-active" data-lo="all" onclick="sgemath26_selectLO('all')">All Learning Outcomes (LO-1 to LO-4)</button>`;
+    loKeys.forEach(k => {
+      html += `<button type="button" class="sgemath26-tab" data-lo="${k}" onclick="sgemath26_selectLO('${k}')">${LOs[k].short}</button>`;
+    });
+    container.innerHTML = html;
+    sgemath26_selectLO("all");
+  }
+
+  window.sgemath26_selectLO = function (lo) {
+    selectedLO = lo;
+    document.querySelectorAll("#sgemath26-loTabs .sgemath26-tab").forEach(btn => {
+      btn.classList.toggle("sgemath26-active", btn.getAttribute("data-lo") === lo);
+    });
+    const descBox = document.getElementById("sgemath26-loDesc");
+    if (lo === "all") {
+      descBox.innerHTML = `<b>Comprehensive Action Plan (LO-1 to LO-4):</b> Distributes the selected days evenly across Digit &amp; Number Stage (LO-1), Basic Operations Stage (LO-2), Word Problems Stage (LO-3), and Daily Life Application Stage (LO-4).`;
+    } else {
+      descBox.innerHTML = `<b>${LOs[lo].title}</b><br><span style="color:#475569;font-size:0.94rem;"><b>Stages:</b> ${LOs[lo].stages}<br><b>Objective:</b> ${LOs[lo].goal}</span>`;
+    }
+  };
+
+  /* ---------- BUILD DAY-WISE LIST ---------- */
+  function buildDayList(loKey, classGroup, totalDays) {
+    const base = activitiesDB[loKey][classGroup];
+    const result = [];
+    const extraActs = [
+      ["Remedial Practice & Revision", "Revise challenging concepts from previous days in small teacher-guided groups.", "Workbook & Cards", "Error Correction"],
+      ["Peer Learning Session", "Pair advanced learners with FLN learners to practice and verify maths problems together.", "Pair Worksheet", "Peer Support"],
+      ["Maths Games & Oral Drill", "Boost calculation speed using table quizzes, rapid-fire sums, and flashcard games.", "Flashcards", "Oral Speed"],
+      ["Individual Progress Check", "Review each student's notebook individually and update the FLN progress register.", "Progress Register", "Continuous Check"],
+      ["Comprehensive Consolidation", "Combine written and oral practice to ensure readiness for the next FLN stage.", "Practice Sheet", "Skill Mastery"]
+    ];
+
+    for (let i = 0; i < totalDays; i++) {
+      if (i < base.length) {
+        result.push({ lo: loKey, act: base[i] });
+      } else {
+        const cycleIdx = (i - base.length) % extraActs.length;
+        result.push({ lo: loKey, act: extraActs[cycleIdx] });
+      }
+    }
+    return result;
+  }
+
+  /* ---------- GENERATE ACTION PLAN ---------- */
+  window.sgemath26_generatePlan = function () {
+    const school = esc(document.getElementById("sgemath26-school").value.trim() || "Government Higher Primary School");
+    const teacher = esc(document.getElementById("sgemath26-teacher").value.trim() || "Subject Teacher");
+    const cls = parseInt(document.getElementById("sgemath26-class").value, 10);
+    const totalDays = parseInt(document.getElementById("sgemath26-days").value, 10);
+    const fromDate = esc(document.getElementById("sgemath26-from").value || "____-__-__");
+    const toDate = esc(document.getElementById("sgemath26-to").value || "____-__-__");
+
+    const profile = getClassProfile(cls);
+    let planRows = [];
+
+    if (selectedLO === "all") {
+      const baseCount = Math.floor(totalDays / 4);
+      let remainder = totalDays % 4;
+      loKeys.forEach(k => {
+        let countForLO = baseCount + (remainder > 0 ? 1 : 0);
+        if (remainder > 0) remainder--;
+        if (countForLO > 0) {
+          planRows = planRows.concat(buildDayList(k, profile.group, countForLO));
         }
-    };
-
-    function generatePaper() {
-        var school = escapeHtml(document.getElementById("sg5School").value.trim() || "शाळेचे नाव");
-        var chapterId = document.getElementById("sg5Chapter").value;
-        var chapterData = DB[chapterId];
-        
-        var d = new Date();
-        var dateStr = d.toLocaleDateString('mr-IN');
-
-        // Select Random Questions
-        // 2 MCQ, 2 Fill, 2 Solve, 1 Long
-        var mcqs = pickRandom(chapterData.mcq, 2);
-        var fills = pickRandom(chapterData.fill, 2);
-        var solves = pickRandom(chapterData.solve, 2);
-        var longs = pickRandom(chapterData.long, 1);
-
-        var html = '<div class="sg5-watermark">SmartGuruji </div>';
-        
-        html += '<div class="sg5-paper-header">';
-        html += '<h1 class="sg5-school-title">' + school + '</h1>';
-        html += '<h2 class="sg5-exam-title">LBA आधारित सराव चाचणी</h2>';
-        html += '<div class="sg5-meta-row"><span>इयत्ता: 5 वी</span><span>विषय: गणित</span></div>';
-        html += '<div class="sg5-meta-row"><span>पाठ: ' + chapterData.title + '</span><span>गुण: 10</span></div>';
-        html += '</div>';
-
-        // Q1. MCQ (2 Marks)
-        html += '<div class="sg5-q-main">प्र.१. योग्य उत्तर निवडून लिहा. (२ गुण)</div>';
-        var keyHtml = '<div class="sg5-key-sheet"><div class="sg5-key-title">उत्तरतालिका (Answer Key)</div>';
-        keyHtml += '<div class="sg5-q-main">प्र.१. योग्य उत्तर:</div>';
-        
-        for(var i=0; i<mcqs.length; i++){
-            html += '<div class="sg5-q-sub">' + mcqs[i].q + '</div>';
-            html += '<div class="sg5-options">';
-            for(var j=0; j<mcqs[i].opts.length; j++){
-                html += '<span>' + String.fromCharCode(65+j) + ') ' + mcqs[i].opts[j] + '</span>';
-            }
-            html += '</div>';
-            keyHtml += '<div class="sg5-key-ans">' + mcqs[i].q.split(' ')[0] + ' उत्तर: ' + mcqs[i].ans + '</div>';
-        }
-
-        // Q2. Fill in the blanks (2 Marks)
-        html += '<div class="sg5-q-main">प्र.२. रिकाम्या जागा भरा / एका वाक्यात उत्तरे लिहा. (२ गुण)</div>';
-        keyHtml += '<div class="sg5-q-main">प्र.२. अचूक उत्तरे:</div>';
-        for(var i=0; i<fills.length; i++){
-            html += '<div class="sg5-q-sub">' + fills[i].q + '</div><div class="sg5-ans-line"></div>';
-            keyHtml += '<div class="sg5-key-ans">' + fills[i].q.split(' ')[0] + ' उत्तर: ' + fills[i].ans + '</div>';
-        }
-
-        // Q3. Solve (4 Marks)
-        html += '<div class="sg5-q-main">प्र.३. खालील उदाहरणे सोडवा. (४ गुण)</div>';
-        keyHtml += '<div class="sg5-q-main">प्र.३. अचूक उत्तरे:</div>';
-        for(var i=0; i<solves.length; i++){
-            html += '<div class="sg5-q-sub">' + solves[i].q + '</div><div class="sg5-ans-box"></div>';
-            keyHtml += '<div class="sg5-key-ans">' + solves[i].q.split(' ')[0] + ' उत्तर: ' + solves[i].ans + '</div>';
-        }
-
-        // Q4. Long (2 Marks)
-        html += '<div class="sg5-q-main">प्र.४. खालील शाब्दिक उदाहरणे सोडवा / सविस्तर उत्तरे लिहा. (२ गुण)</div>';
-        keyHtml += '<div class="sg5-q-main">प्र.४. अचूक उत्तरे:</div>';
-        for(var i=0; i<longs.length; i++){
-            html += '<div class="sg5-q-sub">' + longs[i].q + '</div><div class="sg5-ans-box" style="height: 100px;"></div>';
-            keyHtml += '<div class="sg5-key-ans">' + longs[i].q.split(' ')[0] + ' उत्तर: ' + longs[i].ans + '</div>';
-        }
-
-        keyHtml += '</div>'; // End Key
-
-        document.getElementById("sg5PaperTarget").innerHTML = html + keyHtml;
-
-        // Enable buttons
-        document.getElementById("sg5BtnKey").disabled = false;
-        document.getElementById("sg5BtnPreview").disabled = false;
-        document.getElementById("sg5BtnPrint").disabled = false;
-        var previewArea = document.getElementById("sg5PreviewArea");
-        previewArea.style.display = "block";
-        previewArea.scrollIntoView({behavior: "smooth", block: "start"});
+      });
+    } else {
+      planRows = buildDayList(selectedLO, profile.group, totalDays);
     }
 
-    function escapeHtml(value) {
-        return String(value)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;")
-            .replace(/'/g, "&#39;");
+    const loHeadingText = selectedLO === "all"
+      ? "All FLN Maths Learning Outcomes (LO-1 to LO-4)"
+      : LOs[selectedLO].title;
+
+    let html = `
+      <div class="sgemath26-doc-header">
+        <h2 style="color:#0f172a; margin:0; font-size:1.45rem;">FLN Mathematics Day-Wise Action Plan (${totalDays} Days)</h2>
+        <h3 style="margin:6px 0 0; color:#334155; font-size:1.15rem;">${school}</h3>
+        <div class="sgemath26-doc-meta">
+          <div><b>Subject:</b> Mathematics (FLN - English Medium)</div>
+          <div><b>Class:</b> Class ${cls} (${profile.level})</div>
+          <div><b>Subject Teacher:</b> ${teacher}</div>
+          <div><b>Duration:</b> ${fromDate} to ${toDate} (${totalDays} Days)</div>
+        </div>
+      </div>
+
+      <div class="sgemath26-strategy">
+        <b>Target Learning Outcome:</b> ${loHeadingText}<br>
+        <b>Number Range:</b> ${profile.range}<br>
+        <b>Class ${cls} Teaching Strategy:</b> ${profile.strategy}
+      </div>
+
+      <div class="sgemath26-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:10%; text-align:center;">Day</th>
+              <th style="width:17%;">Learning Outcome</th>
+              <th style="width:21%;">Activity Title</th>
+              <th style="width:34%;">Detailed Implementation (Class ${cls})</th>
+              <th style="width:18%;">TLM &amp; Assessment</th>
+            </tr>
+          </thead>
+          <tbody>
+    `;
+
+    planRows.forEach((item, idx) => {
+      const loLabel = item.lo.toUpperCase().replace("LO", "LO-");
+      const act = item.act;
+      html += `
+        <tr>
+          <td style="text-align:center; font-weight:700;">Day ${idx + 1}</td>
+          <td><span class="sgemath26-badge">${loLabel}</span><br><span style="font-size:0.84rem; color:#475569;">${LOs[item.lo].short.split(": ")[1]}</span></td>
+          <td><b>${act[0]}</b></td>
+          <td>${act[1]}<br><span style="font-size:0.84rem; color:#475569;"><i>Class ${cls} Note: ${profile.adaptNote}</i></span></td>
+          <td><b>TLM:</b> ${act[2]}<br><b>Focus:</b> ${act[3]}</td>
+        </tr>
+      `;
+    });
+
+    html += `
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sgemath26-ref-box">
+        <h4 style="margin:0 0 8px; color:#0f172a; font-size:1.02rem;">Reference Materials, Books &amp; Teaching-Learning Materials (TLM)</h4>
+        <ul>
+          <li><b>Textbooks:</b> Karnataka State Syllabus Class ${cls} Mathematics Textbook (KTBS / NCERT Ganit Prakash) and NIPUN Bharat FLN Maths Workbook.</li>
+          <li><b>Practice Books:</b> Multiplication Tables Booklet (1 to 30), Nali-Kali Maths Activity Cards, and SmartGuruji FLN Remedial Worksheets.</li>
+          <li><b>Teaching Aids (TLM):</b> Bead strings, Base-10 blocks, place value cards, play money, model clock, measuring tape, weighing scale, and graph paper.</li>
+          <li><b>Digital Resources:</b> DIKSHA App FLN Maths videos and SmartGuruji interactive practice tools.</li>
+        </ul>
+      </div>
+
+      <div class="sgemath26-sign-row">
+        <div>Date: ${fromDate}</div>
+        <div>Signature of Subject Teacher</div>
+        <div>Signature of Headmaster</div>
+      </div>
+    `;
+
+    document.getElementById("sgemath26-plan-content").innerHTML = html;
+    const wrap = document.getElementById("sgemath26-plan-wrap");
+    wrap.classList.remove("sgemath26-hidden");
+    wrap.scrollIntoView({ behavior: "smooth" });
+  };
+
+  /* ---------- RESET ---------- */
+  window.sgemath26_reset = function () {
+    document.getElementById("sgemath26-school").value = "";
+    document.getElementById("sgemath26-teacher").value = "";
+    document.getElementById("sgemath26-class").value = "6";
+    document.getElementById("sgemath26-days").value = "15";
+    document.getElementById("sgemath26-from").value = "";
+    document.getElementById("sgemath26-to").value = "";
+    document.getElementById("sgemath26-plan-content").innerHTML = "";
+    document.getElementById("sgemath26-plan-wrap").classList.add("sgemath26-hidden");
+    sgemath26_selectLO("all");
+  };
+
+  /* ---------- CLEAN A4 PDF PRINT (IFRAME ISOLATION) ---------- */
+  window.sgemath26_printPlan = function () {
+    const wrap = document.getElementById("sgemath26-plan-wrap");
+    if (!wrap || wrap.classList.contains("sgemath26-hidden") || !wrap.innerText.trim()) {
+      alert("Please generate the action plan first.");
+      return;
     }
 
-    function pickRandom(arr, count) {
-        var copy = arr.slice();
-        var result = [];
-        for(var i=0; i<count; i++) {
-            if(copy.length === 0) break;
-            var idx = Math.floor(Math.random() * copy.length);
-            result.push(copy[idx]);
-            copy.splice(idx, 1);
-        }
-        return result;
-    }
+    const content = document.getElementById("sgemath26-plan-content").innerHTML;
+    const iframe = document.createElement("iframe");
+    iframe.style.position = "fixed";
+    iframe.style.right = "0";
+    iframe.style.bottom = "0";
+    iframe.style.width = "0";
+    iframe.style.height = "0";
+    iframe.style.border = "0";
+    document.body.appendChild(iframe);
 
-    function toggleKey() {
-        var keySheet = document.querySelector('.sg5-key-sheet');
-        if(keySheet) {
-            if(keySheet.style.display === 'block') {
-                keySheet.style.display = 'none';
-            } else {
-                keySheet.style.display = 'block';
-            }
-        }
-    }
+    const win = iframe.contentWindow;
+    win.document.open();
+    win.document.write(`
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <title>SmartGuruji - FLN English Maths Action Plan</title>
+        <style>
+          html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          body { font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #1e293b; line-height: 1.55; margin: 0; padding: 10px; background: #fff; }
+          * { box-sizing: border-box; }
+          .sgemath26-doc-header { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 14px; }
+          .sgemath26-doc-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #f1f5f9 !important; padding: 10px; border-radius: 6px; font-size: 13px; margin-top: 10px; text-align: left; }
+          .sgemath26-strategy { background: #eff6ff !important; border-left: 4px solid #0284c7; padding: 10px 12px; border-radius: 4px; margin-bottom: 14px; font-size: 13px; }
+          table { width: 100%; border-collapse: collapse; font-size: 12.5px; page-break-inside: auto; }
+          tr { page-break-inside: avoid; page-break-after: auto; }
+          thead { display: table-header-group; }
+          th, td { border: 1px solid #cbd5e1; padding: 7px 8px; text-align: left; vertical-align: top; }
+          th { background: #0f172a !important; color: #ffffff !important; }
+          tr:nth-child(even) td { background: #f8fafc !important; }
+          .sgemath26-badge { display: inline-block; background: #ccfbf1 !important; color: #0f766e !important; border-radius: 12px; padding: 2px 7px; font-size: 11px; font-weight: 700; }
+          .sgemath26-ref-box { margin-top: 16px; padding: 12px; background: #f8fafc !important; border: 1px dashed #94a3b8; border-radius: 6px; font-size: 12.5px; page-break-inside: avoid; }
+          .sgemath26-ref-box ul { margin: 6px 0 0; padding-left: 18px; }
+          .sgemath26-sign-row { display: flex; justify-content: space-between; margin-top: 34px; font-weight: 700; font-size: 13px; page-break-inside: avoid; }
+          .sgemath26-watermark { position: fixed; right: 16px; bottom: 10px; font-size: 14px; font-weight: 800; color: #64748b; opacity: 0.35; font-style: italic; z-index: 9999; font-family: Arial, sans-serif; }
+          @page { size: A4; margin: 14mm; }
+        </style>
+      </head>
+      <body>
+        <div class="sgemath26-watermark">SmartGuruji</div>
+        ${content}
+      </body>
+      </html>
+    `);
+    win.document.close();
 
-    function togglePreview() {
-        var preview = document.getElementById("sg5PreviewArea");
-        if(preview.style.display === 'block') {
-            preview.style.display = 'none';
-        } else {
-            preview.style.display = 'block';
-            preview.scrollIntoView({behavior: "smooth"});
-        }
-    }
+    setTimeout(() => {
+      win.focus();
+      win.print();
+      setTimeout(() => {
+        if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+      }, 1500);
+    }, 600);
+  };
 
-    // Bind Events
-    document.getElementById("sg5BtnGenerate").addEventListener("click", generatePaper);
-    document.getElementById("sg5BtnKey").addEventListener("click", toggleKey);
-    document.getElementById("sg5BtnPreview").addEventListener("click", togglePreview);
-    document.getElementById("sg5BtnPrint").addEventListener("click", printPaper);
-
-    function printPaper() {
-        var paper = document.getElementById("sg5PaperTarget");
-        if (!paper || !paper.innerHTML.trim()) return;
-
-        var printWindow = window.open("", "_blank", "width=900,height=700");
-        if (!printWindow) {
-            alert("Print window उघडता आले नाही. कृपया Pop-up परवानगी द्या.");
-            return;
-        }
-
-        var printDoc = printWindow.document;
-        printDoc.open();
-        printDoc.write("<!DOCTYPE html><html lang='mr'><head><meta charset='UTF-8'>");
-        printDoc.write("<meta name='viewport' content='width=device-width, initial-scale=1'>");
-        printDoc.write("<title>इयत्ता 5 वी गणित - LBA प्रश्नपत्रिका</title>");
-        printDoc.write("<link href='https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap' rel='stylesheet'>");
-        printDoc.write("<style>");
-        printDoc.write("@page{size:A4 portrait;margin:15mm}*{box-sizing:border-box}body{margin:0;color:#000;font-family:'Noto Sans Devanagari','Nirmala UI',Mangal,sans-serif;font-size:12pt;line-height:1.5}");
-        printDoc.write(".sg5-a4-sheet{width:100%;min-height:0;margin:0;padding:0 0 18mm;position:relative;box-shadow:none}");
-        printDoc.write(".sg5-paper-header{text-align:center;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:15px}");
-        printDoc.write(".sg5-school-title{font-size:20pt;font-weight:900;margin:0}.sg5-exam-title{font-size:15pt;font-weight:800;margin:5px 0}");
-        printDoc.write(".sg5-meta-row{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-top:8px;font-size:11pt}");
-        printDoc.write(".sg5-q-main{font-weight:900;font-size:12pt;margin:14px 0 5px;break-after:avoid}");
-        printDoc.write(".sg5-q-sub{font-weight:600;margin:8px 0 4px 12px;break-inside:avoid}");
-        printDoc.write(".sg5-options{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-left:25px;margin-bottom:10px}");
-        printDoc.write(".sg5-ans-line{width:95%;height:20px;border-bottom:1px dotted #666;margin:5px 0 10px 25px}");
-        printDoc.write(".sg5-ans-box{width:95%;height:60px;border:1px solid #999;margin:5px 0 10px 25px}");
-        printDoc.write(".sg5-key-sheet{display:none;margin-top:20px;border-top:3px dashed #aaa;padding-top:15px}");
-        printDoc.write(".sg5-key-title{text-align:center;font-size:16pt;font-weight:900;text-decoration:underline;margin-bottom:15px}");
-        printDoc.write(".sg5-key-ans{font-weight:700;margin:0 0 6px 20px;color:#000}");
-        printDoc.write(".sg5-watermark{position:fixed;bottom:2mm;right:2mm;font-size:10pt;font-weight:800;color:#999;font-style:italic}");
-        printDoc.write("</style></head><body>");
-        printDoc.write("<main class='sg5-a4-sheet'>" + paper.innerHTML + "</main>");
-        printDoc.write("</body></html>");
-        printDoc.close();
-
-        var key = printDoc.querySelector(".sg5-key-sheet");
-        if (key) key.style.display = "none";
-        printWindow.focus();
-        setTimeout(function() {
-            printWindow.print();
-            printWindow.close();
-        }, 500);
-    }
-
+  initTabs();
 })();
 </script>
-</body>
-</html>
